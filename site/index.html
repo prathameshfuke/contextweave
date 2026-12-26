@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ContextWeave: memory your coding agents share</title>
+<meta name="description" content="Project memory on your laptop, handed to every coding agent you use. SQLite, hybrid search, 15 MCP tools and Claude Code hooks.">
+<meta property="og:title" content="ContextWeave: memory your coding agents share">
+<meta property="og:description" content="Project memory on your laptop, handed to every coding agent you use.">
+<meta property="og:image" content="https://contextweave.vercel.app/og.jpg">
+<meta property="og:url" content="https://contextweave.vercel.app/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;600;700&family=IBM+Plex+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="container nav">
+  <a class="mark" href="#main"><img src="logo.png" alt="" width="40" height="40">ContextWeave</a>
+  <nav aria-label="Main"><a href="#tools">Tools</a><a href="#setup">Set up</a><a class="btn btn--primary" href="https://github.com/prathameshfuke/contextweave">GitHub</a></nav>
+</div></header>
+<main id="main">
+<section class="hero container">
+  <div>
+    <h1>Tell your agents once.</h1>
+    <p class="lead">Project memory on your laptop, handed to every coding agent you use.</p>
+    <div class="actions"><a class="btn btn--primary" href="#setup">Set it up</a><a class="btn" href="#handoff">See a handoff</a></div>
+  </div>
+  <div class="try">
+    <form id="note"><label for="fact">Record a decision</label>
+      <div class="field"><input id="fact" maxlength="120" autocomplete="off" value="decided to use PostgreSQL over SQLite for sessions"><button class="btn btn--primary">Record</button></div></form>
+    <div class="tabs" role="group" aria-label="File the memory is written to">
+      <button type="button" aria-pressed="true" data-f="CLAUDE.md">Claude Code</button><button type="button" aria-pressed="false" data-f=".cursorrules">Cursor</button><button type="button" aria-pressed="false" data-f=".github/copilot-instructions.md">Copilot</button><button type="button" aria-pressed="false" data-f=".gemini/system-prompt.md">Gemini</button>
+    </div>
+    <figure class="file"><figcaption id="fname">CLAUDE.md</figcaption>
+<pre tabindex="0" aria-label="Contents of the file"><code># Project Memory: audit-project
+
+## Relevant Context
+
+<span id="added"></span><b>[cli · — · 2 minutes ago]</b>
+src/auth/login.ts is the main login handler,
+src/auth/refresh.ts handles token rotation
+
+<b>[hook:SessionEnd · gemini · 19 minutes ago]</b>
+Session completed: completed JWT login flow</code></pre></figure>
+    <p class="hint">Same block, four files. This demo runs in your browser and saves nothing.</p>
+  </div>
+</section>
+
+<section class="hand" id="handoff"><div class="container">
+  <div class="split-head"><h2>One agent stops. The next one knows.</h2><p class="lead">Closing a session writes a handoff. Starting one prints it.</p></div>
+  <div class="relay">
+    <figure><figcaption>Claude finishes</figcaption><pre tabindex="0"><code>contextweave session close audit-project \
+  --summary "completed login" \
+  --next "add refresh tokens"</code></pre></figure>
+    <figure class="lit"><figcaption>Gemini starts</figcaption><pre tabindex="0"><code>## Handoff from claude
+**Feature:** auth
+**Next step:** add refresh tokens
+**Summary:** completed login</code></pre></figure>
+  </div>
+  <p class="under">With the Claude Code hooks installed, sessions, tool calls and failures are recorded for you.</p>
+</div></section>
+
+<section class="store container">
+  <h2>It all lives in one file you own</h2>
+  <p class="path">~/.contextweave/cw.db</p>
+  <dl>
+    <div><dt>Finds it by word and by meaning</dt><dd>SQLite full-text search and local embeddings, ranked together.</dd></div>
+    <div><dt>Works offline</dt><dd>Search, indexing and embeddings all run on your machine. Ollama is optional, for summaries.</dd></div>
+    <div><dt>Tidies up after itself</dt><dd>Repeated notes are merged and old ones fade, so the block stays short.</dd></div>
+    <div><dt>Mirrors to Obsidian</dt><dd>Each memory is also a Markdown file, with an index page and a daily brief.</dd></div>
+  </dl>
+</section>
+
+<section class="tools container" id="tools">
+  <div class="tools-head"><h2>15 tools your agent can call</h2><div class="find"><label for="q">Find a tool</label><input id="q" type="search" placeholder="search, handoff, graph" autocomplete="off"></div></div>
+  <ul class="ruled" id="list">
+    <li><code>memory_observe</code><span>Save a new observation</span></li>
+    <li><code>memory_search</code><span>Search by word and meaning</span></li>
+    <li><code>memory_build_context</code><span>Build a prompt from memories and handoffs</span></li>
+    <li><code>memory_save</code><span>Record something you are sure of</span></li>
+    <li><code>memory_session_start</code><span>Begin a session</span></li>
+    <li><code>memory_session_close</code><span>End it and write the handoff</span></li>
+    <li><code>memory_sessions</code><span>List past sessions</span></li>
+    <li><code>memory_handoff_read</code><span>Read the latest handoff</span></li>
+    <li><code>memory_inject</code><span>Update CLAUDE.md and the other files</span></li>
+    <li><code>memory_consolidate</code><span>Merge repeats and clean up</span></li>
+    <li><code>memory_status</code><span>Counts and health, as JSON</span></li>
+    <li><code>memory_graph_query</code><span>Look around the knowledge graph</span></li>
+    <li><code>memory_export</code><span>Write memories to Obsidian</span></li>
+    <li><code>memory_import_claude</code><span>Bring in past Claude Code sessions</span></li>
+    <li><code>memory_brief</code><span>Today’s project brief</span></li>
+  </ul>
+  <p id="none" role="status" hidden>No tool matches that. Try “session”.</p>
+</section>
+
+<section class="setup" id="setup"><div class="container">
+  <h2>Set up a project</h2>
+  <ol>
+    <li><h3>Get it</h3><p>Python 3.11 or newer. On Windows, run <code>setup.bat</code>.</p><pre tabindex="0"><code>git clone https://github.com/prathameshfuke/contextweave.git
+cd contextweave && ./setup.sh</code></pre><button type="button" class="btn copy">Copy</button></li>
+    <li><h3>Name your project</h3><p>The vault path is optional.</p><pre tabindex="0"><code>./cw init my-project --vault ~/Documents/ObsidianVault</code></pre><button type="button" class="btn copy">Copy</button></li>
+    <li><h3>Record as you work</h3><p>Adds the hooks to Claude Code.</p><pre tabindex="0"><code>./cw hooks install my-project</code></pre><button type="button" class="btn copy">Copy</button></li>
+    <li><h3>See the graph</h3><p>Opens on port 4222, on your machine.</p><pre tabindex="0"><code>./cw serve</code></pre><button type="button" class="btn copy">Copy</button></li>
+  </ol>
+</div></section>
+</main>
+<footer class="container foot"><p class="close">Memory that outlasts the session.</p>
+<p><a href="https://github.com/prathameshfuke/contextweave">Source on GitHub</a><a href="https://github.com/prathameshfuke/contextweave#7-cli-command-reference">Every command</a><a href="https://github.com/prathameshfuke">Made by Prathamesh Fuke</a></p>
+<p class="legal">MIT licensed. Claude, Cursor, Copilot, Gemini and Obsidian belong to their owners.</p></footer>
+<script src="app.js" defer></script>
+</body>
+</html>

@@ -4,6 +4,8 @@
 
 > Persistent SQLite Memory & Brutalist Knowledge Graphs for AI Coding Agents.
 
+**Website:** [contextweave.vercel.app](https://contextweave.vercel.app)
+
 ContextWeave solves the "context window amnesia" problem when working with AI coding assistants. Instead of repeatedly explaining your project, architectural decisions, and current state to different agents (Claude, ChatGPT, Gemini), ContextWeave captures, compresses, and injects your project's context automatically using a local SQLite database as a long-term knowledge graph.
 
 ---
